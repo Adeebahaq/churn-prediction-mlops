@@ -5,6 +5,7 @@ import pandas as pd
 from flask import Flask, jsonify, request
 
 from app.model_loader import load_bundle
+from app.explain.shap_utils import top_features
 
 try:
     from app.security import require_api_key  # written by Person B (B10)
@@ -77,7 +78,7 @@ def create_app() -> Flask:
     def score(df: pd.DataFrame):
         bundle = get_bundle()
         X = bundle.preprocessor.transform(df)
-        return bundle, bundle.model.predict_proba(X)[:, 1]
+        return bundle, bundle.model.predict_proba(X)[:, 1], X
 
     @app.get("/health")
     def health():
@@ -99,17 +100,23 @@ def create_app() -> Flask:
         except (ValueError, TypeError) as exc:
             return jsonify(error=str(exc)), 400
         try:
-            bundle, proba = score(df)
+            bundle, proba, X = score(df)
         except Exception as exc:  # noqa: BLE001
             logger.exception("Prediction failed")
             return jsonify(error=f"Model unavailable: {exc}"), 503
+
+        try:
+            top = top_features(bundle, X)
+        except Exception:  # noqa: BLE001
+            logger.exception("SHAP failed")
+            top = []
 
         p = float(proba[0])
         return jsonify(
             churn_probability=round(p, 4),
             risk_category=risk_category(p),
             model_version=bundle.version,
-            top_features=[],  # A3 (SHAP)
+            top_features=top,
             explanation="TODO (A4)",
             recommended_action="TODO (A4)",
             explanation_source="template",
@@ -129,7 +136,7 @@ def create_app() -> Flask:
         except (ValueError, TypeError) as exc:
             return jsonify(error=str(exc)), 400
         try:
-            bundle, proba = score(df)
+            bundle, proba, _ = score(df)
         except Exception as exc:  # noqa: BLE001
             logger.exception("Batch prediction failed")
             return jsonify(error=f"Model unavailable: {exc}"), 503
