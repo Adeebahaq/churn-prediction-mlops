@@ -8,7 +8,7 @@ Deliverable 2 deploys the whole system. The work is split between two people so 
 
 | Track | Theme | Owner | Points |
 |-------|-------|-------|--------|
-| **A** | API, LLM and model lifecycle | _Person A_ | 20 |
+| **A** | API, LLM and model lifecycle | Izma Asif | 20 |
 | **B** | Platform, deployment and monitoring | _Person B_ | 20 |
 
 ---
@@ -152,7 +152,7 @@ churn-prediction-mlops/
 ## 5. Git Workflow
 
 - `main` is protected: merge only through a Pull Request, reviewed by the **other** person.
-- Branch names: `trackA/<task>` and `trackB/<task>`, e.g. `trackA/llm-module`, `trackB/ci-cd`.
+- Branch names: `<yourname>/<task>`, e.g. `izma/llm-module` (Person A), `<partner-name>/ci-cd` (Person B).
 - Stay inside your own files. Changes to shared files (`README.md`, `requirements.txt`) go in a small, separate PR.
 - Pull `main` before starting work each day.
 
