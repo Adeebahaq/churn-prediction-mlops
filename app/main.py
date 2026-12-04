@@ -90,7 +90,16 @@ def create_app() -> Flask:
             model_loaded=b is not None,
             model_version=b.version if b else None,
         )
-
+    @app.post("/admin/reload")
+    @require_api_key
+    def reload_model():
+        try:
+            new_bundle = load_bundle() 
+        except Exception as exc:  
+            logger.exception("Reload failed")
+            return jsonify(error=f"Reload failed, still serving the old model: {exc}"), 503
+        state["bundle"] = new_bundle
+        return jsonify(status="reloaded", model_version=new_bundle.version)
     @app.post("/predict")
     @require_api_key
     def predict():
