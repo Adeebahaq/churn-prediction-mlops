@@ -6,10 +6,11 @@ from flask import Flask, jsonify, request
 
 from app.model_loader import load_bundle
 from app.explain.shap_utils import top_features
+from app.explain.llm import explain
 
 try:
-    from app.security import require_api_key  # written by Person B (B10)
-except ImportError:  # until security.py is merged
+    from app.security import require_api_key
+except ImportError:  
 
     def require_api_key(func):
         return func
@@ -18,7 +19,7 @@ except ImportError:  # until security.py is merged
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger(__name__)
 
-# Columns the preprocessor was fitted on (customerID and Churn are dropped in training)
+
 FEATURE_COLUMNS = [
     "gender", "SeniorCitizen", "Partner", "Dependents", "tenure", "PhoneService",
     "MultipleLines", "InternetService", "OnlineSecurity", "OnlineBackup",
@@ -66,13 +67,13 @@ def create_app() -> Flask:
     state = {"bundle": None}
 
     def get_bundle():
-        if state["bundle"] is None:  # retried on each request until it works
+        if state["bundle"] is None:
             state["bundle"] = load_bundle()
         return state["bundle"]
 
     try:
         get_bundle()
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc: 
         logger.error("Model not loaded at startup: %s", exc)
 
     def score(df: pd.DataFrame):
@@ -101,25 +102,27 @@ def create_app() -> Flask:
             return jsonify(error=str(exc)), 400
         try:
             bundle, proba, X = score(df)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc: 
             logger.exception("Prediction failed")
             return jsonify(error=f"Model unavailable: {exc}"), 503
 
         try:
             top = top_features(bundle, X)
-        except Exception:  # noqa: BLE001
+        except Exception: 
             logger.exception("SHAP failed")
             top = []
 
         p = float(proba[0])
+        risk = risk_category(p)
+        text = explain(p, risk, top, body["customer"])  
         return jsonify(
             churn_probability=round(p, 4),
-            risk_category=risk_category(p),
+            risk_category=risk,
             model_version=bundle.version,
             top_features=top,
-            explanation="TODO (A4)",
-            recommended_action="TODO (A4)",
-            explanation_source="template",
+            explanation=text["explanation"],
+            recommended_action=text["recommended_action"],
+            explanation_source=text["explanation_source"],
         )
 
     @app.post("/predict/batch")
@@ -137,7 +140,7 @@ def create_app() -> Flask:
             return jsonify(error=str(exc)), 400
         try:
             bundle, proba, _ = score(df)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:  
             logger.exception("Batch prediction failed")
             return jsonify(error=f"Model unavailable: {exc}"), 503
 
