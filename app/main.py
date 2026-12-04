@@ -1,9 +1,8 @@
 import logging
 import os
-
 import pandas as pd
 from flask import Flask, jsonify, request
-
+from app.metrics import register_metrics
 from app.model_loader import load_bundle
 from app.explain.shap_utils import top_features
 from app.explain.llm import explain
@@ -64,6 +63,7 @@ def to_frame(customers: list) -> pd.DataFrame:
 
 def create_app() -> Flask:
     app = Flask(__name__)
+    register_metrics(app)
     state = {"bundle": None}
 
     def get_bundle():
