@@ -55,3 +55,4 @@ notebooks/.ipynb_checkpoints/
 *.tmp
 .temp_*.py
 *:Zone.Identifier
+data/feedback/

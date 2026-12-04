@@ -3,6 +3,7 @@ import os
 import pandas as pd
 from flask import Flask, jsonify, request
 from app.metrics import register_metrics
+from app.feedback import feedback_bp
 from app.model_loader import load_bundle
 from app.explain.shap_utils import top_features
 from app.explain.llm import explain
@@ -25,7 +26,7 @@ FEATURE_COLUMNS = [
     "DeviceProtection", "TechSupport", "StreamingTV", "StreamingMovies",
     "Contract", "PaperlessBilling", "PaymentMethod", "MonthlyCharges", "TotalCharges",
 ]
-OPTIONAL = {"TotalCharges"}  # estimated as tenure * MonthlyCharges when missing/blank
+OPTIONAL = {"TotalCharges"} 
 MAX_BATCH = 1000
 HIGH_THRESHOLD = float(os.getenv("RISK_HIGH", "0.7"))
 MEDIUM_THRESHOLD = float(os.getenv("RISK_MEDIUM", "0.4"))
@@ -40,7 +41,6 @@ def risk_category(p: float) -> str:
 
 
 def to_frame(customers: list) -> pd.DataFrame:
-    """Validate raw customer dicts and apply the same cleaning as src/data/preprocess.py."""
     for i, c in enumerate(customers):
         if not isinstance(c, dict):
             raise ValueError(f"customer {i} must be an object")
@@ -64,6 +64,7 @@ def to_frame(customers: list) -> pd.DataFrame:
 def create_app() -> Flask:
     app = Flask(__name__)
     register_metrics(app)
+    app.register_blueprint(feedback_bp)
     state = {"bundle": None}
 
     def get_bundle():
