@@ -1,0 +1,12 @@
+@"
+.git
+.venv
+.env
+data/raw
+data/processed
+mlruns
+__pycache__
+*.pyc
+reports
+notebooks
+"@ | Set-Content -Encoding ascii .dockerignore

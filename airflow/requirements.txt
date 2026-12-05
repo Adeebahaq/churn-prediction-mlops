@@ -1,0 +1,9 @@
+mlflow
+dvc
+boto3
+pandas
+scikit-learn
+joblib
+pyyaml
+requests
+python-dotenv
