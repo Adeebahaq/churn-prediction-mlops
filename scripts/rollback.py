@@ -6,10 +6,10 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-import mlflow  
-import requests 
-from mlflow.exceptions import MlflowException  
-from mlflow.tracking import MlflowClient  
+import mlflow
+import requests
+from mlflow.exceptions import MlflowException
+from mlflow.tracking import MlflowClient
 
 MODEL_NAME = os.getenv("MODEL_NAME", "telco_churn_classifier")
 ALIAS = "production"

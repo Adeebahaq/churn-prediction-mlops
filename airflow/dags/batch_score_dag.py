@@ -20,7 +20,7 @@ def _upload(ti):
 with DAG(
     dag_id="batch_score_dag",
     start_date=datetime(2026, 1, 1),
-    schedule="0 2 * * *", 
+    schedule="0 2 * * *",
     catchup=False,
     max_active_runs=1,
     default_args={"retries": 1, "retry_delay": timedelta(minutes=5)},

@@ -4,7 +4,11 @@ import time
 from pathlib import Path
 
 import pytest
-from dotenv import load_dotenv
+try:
+    from dotenv import load_dotenv
+except ImportError:  # CI installs only requirements.txt
+    def load_dotenv(*args, **kwargs):
+        return False
 
 from tests.llm_eval.checks import FEATURE_TERMS, run_all
 
@@ -26,7 +30,6 @@ FACTS = [
 
 def failed(results):
     return [name for name, problems in results.items() if problems]
-
 
 
 def test_cases_file_is_valid():
@@ -67,9 +70,9 @@ LIVE = os.getenv("RUN_LLM_EVAL") == "1" and bool(os.getenv("LLM_API_KEY"))
 
 @pytest.mark.skipif(not LIVE, reason="set RUN_LLM_EVAL=1 and LLM_API_KEY to call the real LLM")
 def test_live_llm_quality():
-    from app.explain import llm 
+    from app.explain import llm
 
-    delay = float(os.getenv("EVAL_DELAY", "7")) 
+    delay = float(os.getenv("EVAL_DELAY", "7"))
     min_pass = float(os.getenv("EVAL_MIN_PASS", "0.9"))
     rows, passed = [], 0
 
@@ -83,7 +86,7 @@ def test_live_llm_quality():
                 result = llm._parse(llm._call_gemini(prompt, 20))
                 error = None
                 break
-            except Exception as exc: 
+            except Exception as exc:
                 error = f"{type(exc).__name__}: {exc}"
                 time.sleep(5)
 

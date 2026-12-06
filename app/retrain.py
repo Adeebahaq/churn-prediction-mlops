@@ -4,7 +4,6 @@ import logging
 import os
 import shutil
 import subprocess
-import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -82,7 +81,10 @@ def version_scores(client, version: int) -> dict:
     """
     tags = client.get_model_version(MODEL_NAME, str(version)).tags or {}
     metrics = _run_metrics(client, version)
-    auc = float(tags["score_roc_auc"]) if "score_roc_auc" in tags else _metric(metrics, ["best_roc_auc", "roc_auc", "auc"])
+    if "score_roc_auc" in tags:
+        auc = float(tags["score_roc_auc"])
+    else:
+        auc = _metric(metrics, ["best_roc_auc", "roc_auc", "auc"])
     f1 = float(tags["score_f1"]) if "score_f1" in tags else _metric(metrics, ["f1_score", "f1"])
     return {"roc_auc": auc, "f1": f1}
 

@@ -44,7 +44,7 @@ def load_customers(path=None):
 
 def score_high_risk(output_dir=None) -> dict:
     load_dotenv(PROJECT / ".env", override=False)
-    os.chdir(PROJECT)  
+    os.chdir(PROJECT)
     from app.model_loader import load_bundle
 
     bundle = load_bundle()
