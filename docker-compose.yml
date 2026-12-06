@@ -1,0 +1,30 @@
+# Local (with Ollama): docker compose --profile local -f docker-compose.yml -f docker-compose.monitoring.yml up
+# Deployed (hosted LLM): docker compose -f docker-compose.yml -f docker-compose.monitoring.yml up -d
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: ${API_IMAGE:-churn-api:latest}
+    env_file: .env
+    environment:
+      MLFLOW_TRACKING_USERNAME: ${DAGSHUB_USER}
+      MLFLOW_TRACKING_PASSWORD: ${DAGSHUB_TOKEN}
+      OLLAMA_BASE_URL: http://ollama:11434
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data/feedback:/srv/data/feedback
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["local"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  ollama_data:

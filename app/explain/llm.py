@@ -116,7 +116,6 @@ def _parse(raw: str) -> dict:
     }
 
 
-
 ACTIONS = {
     "Contract": "Offer a discount for a 1-year or 2-year contract.",
     "tenure": "Reach out with a friendly check-in or onboarding call.",
@@ -180,7 +179,7 @@ def explain(probability: float, risk: str, top_features: list, customer: dict) -
         else:
             raise RuntimeError(f"unknown LLM_PROVIDER '{provider}'")
         result = _parse(raw)
-    except Exception as exc:  
+    except Exception as exc:
         status = getattr(getattr(exc, "response", None), "status_code", "")
         logger.warning("LLM failed (%s %s), using template", type(exc).__name__, status)
         return _template(risk, pct, facts)
