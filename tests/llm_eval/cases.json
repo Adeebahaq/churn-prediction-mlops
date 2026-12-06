@@ -1,0 +1,42 @@
+[
+  {"id": "high_new_fiber", "risk": "high", "pct": 81, "facts": [
+    {"feature": "tenure", "value": 2, "effect": "raises"},
+    {"feature": "InternetService", "value": "Fiber optic", "effect": "raises"},
+    {"feature": "Contract", "value": "Month-to-month", "effect": "raises"},
+    {"feature": "MonthlyCharges", "value": 85.5, "effect": "lowers"},
+    {"feature": "TotalCharges", "value": 171, "effect": "lowers"}]},
+  {"id": "low_loyal_twoyear", "risk": "low", "pct": 8, "facts": [
+    {"feature": "Contract", "value": "Two year", "effect": "lowers"},
+    {"feature": "tenure", "value": 68, "effect": "lowers"},
+    {"feature": "OnlineSecurity", "value": "Yes", "effect": "lowers"},
+    {"feature": "MonthlyCharges", "value": 54.2, "effect": "raises"}]},
+  {"id": "medium_mixed", "risk": "medium", "pct": 52, "facts": [
+    {"feature": "PaymentMethod", "value": "Electronic check", "effect": "raises"},
+    {"feature": "TechSupport", "value": "No", "effect": "raises"},
+    {"feature": "tenure", "value": 30, "effect": "lowers"},
+    {"feature": "PaperlessBilling", "value": "Yes", "effect": "raises"}]},
+  {"id": "high_all_raise", "risk": "high", "pct": 90, "facts": [
+    {"feature": "Contract", "value": "Month-to-month", "effect": "raises"},
+    {"feature": "tenure", "value": 1, "effect": "raises"},
+    {"feature": "OnlineSecurity", "value": "No", "effect": "raises"},
+    {"feature": "TechSupport", "value": "No", "effect": "raises"},
+    {"feature": "PaymentMethod", "value": "Electronic check", "effect": "raises"}]},
+  {"id": "low_all_lower", "risk": "low", "pct": 4, "facts": [
+    {"feature": "Contract", "value": "One year", "effect": "lowers"},
+    {"feature": "tenure", "value": 55, "effect": "lowers"},
+    {"feature": "Dependents", "value": "Yes", "effect": "lowers"},
+    {"feature": "Partner", "value": "Yes", "effect": "lowers"}]},
+  {"id": "medium_senior", "risk": "medium", "pct": 47, "facts": [
+    {"feature": "SeniorCitizen", "value": 1, "effect": "raises"},
+    {"feature": "InternetService", "value": "Fiber optic", "effect": "raises"},
+    {"feature": "StreamingTV", "value": "Yes", "effect": "raises"},
+    {"feature": "Contract", "value": "One year", "effect": "lowers"}]},
+  {"id": "high_two_features", "risk": "high", "pct": 76, "facts": [
+    {"feature": "tenure", "value": 3, "effect": "raises"},
+    {"feature": "MonthlyCharges", "value": 99.65, "effect": "raises"}]},
+  {"id": "low_dsl_backup", "risk": "low", "pct": 15, "facts": [
+    {"feature": "InternetService", "value": "DSL", "effect": "lowers"},
+    {"feature": "OnlineBackup", "value": "Yes", "effect": "lowers"},
+    {"feature": "DeviceProtection", "value": "Yes", "effect": "lowers"},
+    {"feature": "tenure", "value": 12, "effect": "raises"}]}
+]

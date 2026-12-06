@@ -10,7 +10,7 @@ from app.explain.llm import explain
 
 try:
     from app.security import require_api_key
-except ImportError:  
+except ImportError:
 
     def require_api_key(func):
         return func
@@ -26,7 +26,7 @@ FEATURE_COLUMNS = [
     "DeviceProtection", "TechSupport", "StreamingTV", "StreamingMovies",
     "Contract", "PaperlessBilling", "PaymentMethod", "MonthlyCharges", "TotalCharges",
 ]
-OPTIONAL = {"TotalCharges"} 
+OPTIONAL = {"TotalCharges"}
 MAX_BATCH = 1000
 HIGH_THRESHOLD = float(os.getenv("RISK_HIGH", "0.7"))
 MEDIUM_THRESHOLD = float(os.getenv("RISK_MEDIUM", "0.4"))
@@ -74,7 +74,7 @@ def create_app() -> Flask:
 
     try:
         get_bundle()
-    except Exception as exc: 
+    except Exception as exc:
         logger.error("Model not loaded at startup: %s", exc)
 
     def score(df: pd.DataFrame):
@@ -90,16 +90,18 @@ def create_app() -> Flask:
             model_loaded=b is not None,
             model_version=b.version if b else None,
         )
+
     @app.post("/admin/reload")
     @require_api_key
     def reload_model():
         try:
-            new_bundle = load_bundle() 
-        except Exception as exc:  
+            new_bundle = load_bundle()
+        except Exception as exc:
             logger.exception("Reload failed")
             return jsonify(error=f"Reload failed, still serving the old model: {exc}"), 503
         state["bundle"] = new_bundle
         return jsonify(status="reloaded", model_version=new_bundle.version)
+
     @app.post("/predict")
     @require_api_key
     def predict():
@@ -112,19 +114,19 @@ def create_app() -> Flask:
             return jsonify(error=str(exc)), 400
         try:
             bundle, proba, X = score(df)
-        except Exception as exc: 
+        except Exception as exc:
             logger.exception("Prediction failed")
             return jsonify(error=f"Model unavailable: {exc}"), 503
 
         try:
             top = top_features(bundle, X)
-        except Exception: 
+        except Exception:
             logger.exception("SHAP failed")
             top = []
 
         p = float(proba[0])
         risk = risk_category(p)
-        text = explain(p, risk, top, body["customer"])  
+        text = explain(p, risk, top, body["customer"])
         return jsonify(
             churn_probability=round(p, 4),
             risk_category=risk,
@@ -150,7 +152,7 @@ def create_app() -> Flask:
             return jsonify(error=str(exc)), 400
         try:
             bundle, proba, _ = score(df)
-        except Exception as exc:  
+        except Exception as exc:
             logger.exception("Batch prediction failed")
             return jsonify(error=f"Model unavailable: {exc}"), 503
 

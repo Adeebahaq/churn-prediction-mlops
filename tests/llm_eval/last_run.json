@@ -1,0 +1,118 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "pass_rate": 1.0,
+  "cases": [
+    {
+      "id": "high_new_fiber",
+      "passed": true,
+      "problems": {
+        "schema": [],
+        "supplied_only": [],
+        "direction": [],
+        "numbers": []
+      },
+      "output": {
+        "explanation": "The customer's short tenure, use of fiber optic internet, and month-to-month contract all raise their risk of leaving. On the other hand, their monthly charges and total charges help lower this risk.",
+        "recommended_action": "Reach out to discuss contract options that encourage the customer to stay."
+      }
+    },
+    {
+      "id": "low_loyal_twoyear",
+      "passed": true,
+      "problems": {
+        "schema": [],
+        "supplied_only": [],
+        "direction": [],
+        "numbers": []
+      },
+      "output": {
+        "explanation": "This customer has a low overall risk of leaving. Factors such as their two-year contract, long tenure, and online security subscription all help lower their churn risk, while their monthly charges slightly raise the risk.",
+        "recommended_action": "Maintain regular touchpoints to ensure they continue to value their current plan and security features."
+      }
+    },
+    {
+      "id": "medium_mixed",
+      "passed": true,
+      "problems": {
+        "schema": [],
+        "supplied_only": [],
+        "direction": [],
+        "numbers": []
+      },
+      "output": {
+        "explanation": "This customer's risk is influenced by several key details. Their payment method, lack of technical support, and paperless billing all raise their risk of leaving. On the other hand, their tenure lowers that risk.",
+        "recommended_action": "Reach out to offer assistance with technical support and discuss alternative payment options."
+      }
+    },
+    {
+      "id": "high_all_raise",
+      "passed": true,
+      "problems": {
+        "schema": [],
+        "supplied_only": [],
+        "direction": [],
+        "numbers": []
+      },
+      "output": {
+        "explanation": "This customer has a high risk of leaving because they are on a month-to-month contract with a tenure of just one month. Additionally, not having online security or tech support, along with using an electronic check payment method, further raises their churn risk.",
+        "recommended_action": "Reach out to the customer immediately to offer a longer-term contract bundled with security and support services."
+      }
+    },
+    {
+      "id": "low_all_lower",
+      "passed": true,
+      "problems": {
+        "schema": [],
+        "supplied_only": [],
+        "direction": [],
+        "numbers": []
+      },
+      "output": {
+        "explanation": "This customer has a one-year contract, which lowers their churn risk. Additionally, their tenure of 55, having dependents, and having a partner all further lower their risk of leaving.",
+        "recommended_action": "Reach out to confirm their satisfaction and encourage them to maintain their current plan."
+      }
+    },
+    {
+      "id": "medium_senior",
+      "passed": true,
+      "problems": {
+        "schema": [],
+        "supplied_only": [],
+        "direction": [],
+        "numbers": []
+      },
+      "output": {
+        "explanation": "Being a senior citizen, using fiber optic internet, and having streaming television all raise this customer's risk of leaving. Having a one-year contract lowers that risk.",
+        "recommended_action": "Reach out to discuss contract renewal options to help keep this customer."
+      }
+    },
+    {
+      "id": "high_two_features",
+      "passed": true,
+      "problems": {
+        "schema": [],
+        "supplied_only": [],
+        "direction": [],
+        "numbers": []
+      },
+      "output": {
+        "explanation": "Your customer tenure raises the risk of them leaving. Additionally, your monthly charges raise the churn risk.",
+        "recommended_action": "Reach out to this customer immediately with a personalized loyalty review to discuss their account value."
+      }
+    },
+    {
+      "id": "low_dsl_backup",
+      "passed": true,
+      "problems": {
+        "schema": [],
+        "supplied_only": [],
+        "direction": [],
+        "numbers": []
+      },
+      "output": {
+        "explanation": "The customer's DSL internet service, online backup, and device protection all lower their risk of leaving. However, their twelve-month tenure raises their churn risk.",
+        "recommended_action": "Reach out to the customer to appreciate their twelve months with the company and ensure they are getting the most out of their current services."
+      }
+    }
+  ]
+}
