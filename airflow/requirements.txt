@@ -1,7 +1,5 @@
-mlflow
+mlflow-skinny
 dvc
-boto3
-pandas
 scikit-learn
 joblib
 pyyaml

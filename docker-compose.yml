@@ -15,6 +15,7 @@ services:
       - "5000:5000"
     volumes:
       - ./data/feedback:/srv/data/feedback
+      - ./data/processed:/srv/data/processed:ro
     restart: unless-stopped
 
   ollama:
