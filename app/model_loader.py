@@ -15,7 +15,7 @@ try:
     from dotenv import load_dotenv
 
     load_dotenv()
-except ImportError:  # python-dotenv is optional
+except ImportError:
     pass
 
 logger = logging.getLogger(__name__)
@@ -48,21 +48,22 @@ def _find_version(client: MlflowClient):
 
 
 def _load_preprocessor(run_id: str):
-    # 1) Preferred: logged next to the model, so both always match
+
+    if Path(LOCAL_PREPROCESSOR).exists():
+        logger.info("Preprocessor loaded from local file")
+        return joblib.load(LOCAL_PREPROCESSOR)
+
     try:
         path = mlflow.artifacts.download_artifacts(
             run_id=run_id, artifact_path="preprocessor/preprocessor.joblib"
         )
         logger.info("Preprocessor loaded from MLflow run %s", run_id)
         return joblib.load(path)
-    except Exception:  # noqa: BLE001
-        logger.info("Preprocessor not in MLflow run, using local file")
-    # 2) Fallback: the DVC-tracked file
-    if not Path(LOCAL_PREPROCESSOR).exists():
+    except Exception:
         raise FileNotFoundError(
-            f"{LOCAL_PREPROCESSOR} not found. Run `dvc pull` first."
+            f"{LOCAL_PREPROCESSOR} not found and no preprocessor in MLflow run. "
+            "Run `dvc pull` first."
         )
-    return joblib.load(LOCAL_PREPROCESSOR)
 
 
 def load_bundle() -> ModelBundle:
