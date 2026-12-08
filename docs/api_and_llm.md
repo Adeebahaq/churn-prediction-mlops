@@ -261,7 +261,7 @@ Test result (run outside Airflow on the real data): the feedback label was appli
 - **Different test splits.** The candidate and production scores come from different training runs. When the data changes, the train/test split can change too, so a small improvement may be noise. A stricter check would score both models on the same test rows.
 - **The preprocessor is not versioned with the model.** The preprocessor is read from `data/processed/`, so after a promotion or a rollback the model and the preprocessor can come from different training runs. The effect was small in the tests, and the fix is to log the preprocessor as an artifact in every training run.
 - **F1 is not logged** in the training runs, so the promotion rule currently uses ROC-AUC only.
-- **Slow model loading.** MLflow retries a failed artifact download several times before the local preprocessor file is used, which made loading take minutes. Set `MLFLOW_HTTP_REQUEST_MAX_RETRIES=1` and `MLFLOW_HTTP_REQUEST_BACKOFF_FACTOR=1` in the environment to shorten it.
+- **Model loading** The loader reads the local preprocessor file first and asks the MLflow run only when the file is missing. This removed a delay of about 4 minutes, caused by MLflow retrying a download of a file that was never uploaded. The local file is used even if a run has its own copy, so the limitation above applies.
 - **LLM checks are heuristics** (section 6), and the free tier of the hosted LLM is rate limited.
 - **One Gunicorn worker** is needed for consistent metrics, and `/admin/reload` reloads only the container that receives the call.
 - **Feedback only relabels** customers that already exist in the dataset.
