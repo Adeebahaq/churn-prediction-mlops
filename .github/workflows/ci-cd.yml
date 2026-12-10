@@ -81,8 +81,12 @@ jobs:
             docker compose -f docker-compose.yml -f docker-compose.monitoring.yml pull api
             docker compose -f docker-compose.yml -f docker-compose.monitoring.yml up -d --no-build api prometheus pushgateway grafana
             docker image prune -f
-            for i in $(seq 1 12); do
-              curl -fs http://localhost:5000/health && exit 0
+            for i in $(seq 1 24); do
+              if curl -fs http://localhost:5000/health > /dev/null; then
+                echo "API is healthy"
+                exit 0
+              fi
+              echo "Waiting for API... ($i/24)"
               sleep 5
             done
             echo "Health check failed"
