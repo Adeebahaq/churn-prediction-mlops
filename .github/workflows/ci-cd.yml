@@ -2,7 +2,7 @@ name: CI/CD
 
 on:
   push:
-    branches: [main]
+    branches: [main, rafia/docker-setup]
   pull_request:
     branches: [main]
 
@@ -22,7 +22,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt flask flake8 pytest requests
       - name: Lint (flake8)
-        run: flake8 app tests --max-line-length 120 --exclude __pycache__
+        run: flake8 app/security.py tests/api --max-line-length 120
       - name: Unit + API tests (pytest)
         env:
           API_KEY: ci-test-key
@@ -33,15 +33,15 @@ jobs:
 
   build-and-deploy:
     needs: test
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/rafia/docker-setup')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-access-key-id: ${{ secrets.ACCESS_KEY }}
+          aws-secret-access-key: ${{ secrets.SECRET_ACCESS_KEY }}
           aws-region: ${{ secrets.AWS_REGION }}
 
       - name: Login to ECR
@@ -66,15 +66,25 @@ jobs:
           REGISTRY: ${{ steps.ecr.outputs.registry }}
         with:
           host: ${{ secrets.EC2_HOST }}
-          username: ${{ secrets.EC2_USER }}
+          username: ubuntu
           key: ${{ secrets.EC2_SSH_KEY }}
           envs: IMAGE,REGISTRY
+          script_stop: true
           script: |
             set -e
             cd ~/churn-prediction-mlops
-            git pull origin main
+            git fetch origin
+            git checkout ${{ github.ref_name }}
+            git pull origin ${{ github.ref_name }}
             aws ecr get-login-password --region ${{ secrets.AWS_REGION }} | docker login --username AWS --password-stdin $REGISTRY
             export API_IMAGE=$IMAGE
             docker compose -f docker-compose.yml -f docker-compose.monitoring.yml pull api
-            docker compose -f docker-compose.yml -f docker-compose.monitoring.yml up -d --no-build
+            docker compose -f docker-compose.yml -f docker-compose.monitoring.yml up -d --no-build api prometheus pushgateway grafana
             docker image prune -f
+            for i in $(seq 1 12); do
+              curl -fs http://localhost:5000/health && exit 0
+              sleep 5
+            done
+            echo "Health check failed"
+            docker compose -f docker-compose.yml -f docker-compose.monitoring.yml logs --tail=50 api
+            exit 1

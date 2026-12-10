@@ -9,8 +9,8 @@ import pandas as pd
 from flask import Blueprint, jsonify, request
 
 try:
-    from app.security import require_api_key  
-except ImportError: 
+    from app.security import require_api_key
+except ImportError:
 
     def require_api_key(func):
         return func
@@ -19,10 +19,10 @@ except ImportError:
 logger = logging.getLogger(__name__)
 
 FEEDBACK_PATH = os.getenv("FEEDBACK_PATH", "data/feedback/feedback.csv")
-RAW_DATA_PATH = os.getenv("RAW_DATA_PATH", "data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv") 
+RAW_DATA_PATH = os.getenv("RAW_DATA_PATH", "data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv")
 MERGED_PATH = os.getenv("MERGED_PATH", "data/feedback/merged_raw.csv")
 FIELDS = ["customer_id", "actual_churn", "received_at"]
-ID_PATTERN = re.compile(r"^[A-Za-z0-9_-]{1,64}$")  
+ID_PATTERN = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 
 feedback_bp = Blueprint("feedback", __name__)
 _lock = threading.Lock()

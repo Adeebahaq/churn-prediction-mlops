@@ -5,3 +5,4 @@ joblib
 pyyaml
 requests
 python-dotenv
+dagshub
